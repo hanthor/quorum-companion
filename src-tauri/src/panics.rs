@@ -40,7 +40,13 @@ pub fn install_hook(app: AppHandle) {
             info.location().map(|l| (l.file(), l.line(), l.column())),
             &reason,
         );
-        crate::fault(&app, Component::Capture, Kind::Internal, "app thread panic", &text);
+        crate::fault(
+            &app,
+            Component::Capture,
+            Kind::Internal,
+            "app thread panic",
+            &text,
+        );
         previous(info);
     }));
 }
