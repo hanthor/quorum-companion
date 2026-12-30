@@ -18,15 +18,15 @@ use std::time::{Duration, Instant};
 
 use tauri::{AppHandle, Emitter, Manager};
 
+use crate::app::{
+    client, config_dir, fault, helper_command, hive_fault, record_fault, record_fault_of_capture,
+    resource_dir, spawn_helper, AppState, SessionView,
+};
 use crate::audio::{self, Channel, Chunker};
 use crate::barge::Gate;
 use crate::diagnostics::{self, Component, Kind};
 use crate::hive::{Hive, HiveError, Speech, StartRequest};
 use crate::parakeet::{self, TextSegment};
-use crate::app::{
-    client, config_dir, fault, helper_command, hive_fault, record_fault, record_fault_of_capture,
-    resource_dir, spawn_helper, AppState, SessionView,
-};
 use crate::{denoise, echo, menubar, settings, smart_turn, speech, tone, turn};
 
 /// What to check when the helper stops on its own.

@@ -93,8 +93,6 @@ struct ToneView {
     samples: Vec<i16>,
 }
 
-
-
 /// The most recent faults recorded on this computer (diagnostics.rs), for support.
 #[tauri::command]
 fn recent_diagnostics(app: AppHandle) -> Result<Vec<diagnostics::Record>, String> {
