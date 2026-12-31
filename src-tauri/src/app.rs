@@ -1,7 +1,8 @@
-//! App-wide infrastructure shared by the Tauri shell (main.rs) and the capture session
-//! (session.rs): the state store, the hive client, the capture helper's command, the
-//! app's directories, and fault recording. Pulled out of main.rs (#590) so the session engine
-//! no longer imports its infrastructure from the entry file.
+//! App-wide infrastructure shared by the Tauri shell (main.rs), the capture session
+//! (session.rs) and the panic handler (panics.rs): the state store, the hive client, the
+//! capture helper's command, the app's directories, and fault recording. Pulled out of
+//! main.rs (#590) so the session engine no longer imports its infrastructure from the
+//! entry file.
 
 use std::path::PathBuf;
 use std::process::{Child, ChildStdin, Command, Stdio};
